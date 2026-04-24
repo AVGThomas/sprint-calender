@@ -8,39 +8,27 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; background: #fff; overflow-x: hidden; }
 body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; }
-
 #wrapper { width: 900px; transform-origin: top left; padding: 16px; }
-
 h1 { text-align: center; font-size: 18px; font-weight: 700; color: #1b5eb3; margin-bottom: 12px; }
-
 .filters { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.filter-btn {
-  padding: 5px 14px; font-size: 12px; font-family: 'Segoe UI', sans-serif;
-  border: 1.5px solid #1b5eb3; border-radius: 20px; background: #fff;
-  color: #1b5eb3; cursor: pointer; transition: background 0.15s, color 0.15s;
-}
+.filter-btn { padding: 5px 14px; font-size: 12px; font-family: 'Segoe UI', sans-serif; border: 1.5px solid #1b5eb3; border-radius: 20px; background: #fff; color: #1b5eb3; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .filter-btn:hover { background: #e6f0fb; }
 .filter-btn.active { background: #1b5eb3; color: #fff; }
-
 .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .q-block { display: none; }
 .q-block.visible { display: block; }
-
 .q-title { text-align: center; font-size: 13px; font-weight: 700; color: #1b5eb3; margin-bottom: 3px; }
 .q-range { text-align: center; font-size: 10px; color: #666; margin-bottom: 5px; }
 table { width: 100%; border-collapse: collapse; border: 1px solid #c0c0c0; }
 td { padding: 5px 8px; font-size: 11px; color: #222; border-bottom: 1px solid #e5e5e5; cursor: default; transition: background 0.1s; }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: #e8f2ff !important; color: #0c447c; }
-.cur td { background: #d6eaff; color: #0c447c; font-weight: 700; }
-
+tr.cur td { background: #d6eaff; color: #0c447c; font-weight: 700; }
 .q4-layout { display: none; justify-content: center; margin-bottom: 12px; }
 .q4-layout.visible { display: flex; }
 .q4col { width: 300px; }
-
 .single-layout { display: none; }
 .single-layout.visible { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
-
 .note { text-align: center; font-size: 10px; color: #999; margin-top: 4px; }
 .dot { display: inline-block; width: 10px; height: 10px; background: #d6eaff; border: 1px solid #8ab; vertical-align: middle; margin-right: 3px; }
 </style>
@@ -48,131 +36,142 @@ tr:hover td { background: #e8f2ff !important; color: #0c447c; }
 <body>
 <div id="wrapper">
   <h1>Enterprise Sprint Calendar 2026</h1>
-
   <div class="filters">
-    <button class="filter-btn active" onclick="filter('all')">All Quarters</button>
-    <button class="filter-btn" onclick="filter('q1')">Q1</button>
-    <button class="filter-btn" onclick="filter('q2')">Q2</button>
-    <button class="filter-btn" onclick="filter('q3')">Q3</button>
-    <button class="filter-btn" onclick="filter('q4')">Q4</button>
+    <button class="filter-btn active" onclick="filter('all', this)">All Quarters</button>
+    <button class="filter-btn" onclick="filter('q1', this)">Q1</button>
+    <button class="filter-btn" onclick="filter('q2', this)">Q2</button>
+    <button class="filter-btn" onclick="filter('q3', this)">Q3</button>
+    <button class="filter-btn" onclick="filter('q4', this)">Q4</button>
   </div>
 
-  <!-- All view: Q1 Q2 Q3 in grid -->
   <div class="grid" id="top-grid">
     <div class="q-block visible" id="block-q1">
       <div class="q-title">2026 &ndash; Q1</div>
       <div class="q-range">12/31/25 &ndash; 3/26/26</div>
       <table>
-        <tr><td>Sprint 26.01 (12/31/25 &ndash; 1/13/26)</td></tr>
-        <tr><td>Sprint 26.02 (1/14/26 &ndash; 1/27/26)</td></tr>
-        <tr><td>Sprint 26.03 (1/28/26 &ndash; 2/10/26)</td></tr>
-        <tr><td>Sprint 26.04 (2/11/26 &ndash; 2/24/26)</td></tr>
-        <tr><td>Sprint 26.05 (2/25/26 &ndash; 3/10/26)</td></tr>
-        <tr><td>Sprint 26.06 (3/11/26 &ndash; 3/25/26)</td></tr>
+        <tr data-start="2025-12-31" data-end="2026-01-13"><td>Sprint 26.01 (12/31/25 &ndash; 1/13/26)</td></tr>
+        <tr data-start="2026-01-14" data-end="2026-01-27"><td>Sprint 26.02 (1/14/26 &ndash; 1/27/26)</td></tr>
+        <tr data-start="2026-01-28" data-end="2026-02-10"><td>Sprint 26.03 (1/28/26 &ndash; 2/10/26)</td></tr>
+        <tr data-start="2026-02-11" data-end="2026-02-24"><td>Sprint 26.04 (2/11/26 &ndash; 2/24/26)</td></tr>
+        <tr data-start="2026-02-25" data-end="2026-03-10"><td>Sprint 26.05 (2/25/26 &ndash; 3/10/26)</td></tr>
+        <tr data-start="2026-03-11" data-end="2026-03-24"><td>Sprint 26.06 (3/11/26 &ndash; 3/24/26)</td></tr>
       </table>
     </div>
     <div class="q-block visible" id="block-q2">
       <div class="q-title">2026 &ndash; Q2</div>
-      <div class="q-range">3/26/26 &ndash; 7/1/26</div>
+      <div class="q-range">3/26/26 &ndash; 6/30/26</div>
       <table>
-        <tr class="cur"><td>Sprint 26.07 (3/26/26 &ndash; 4/8/26)</td></tr>
-        <tr><td>Sprint 26.08 (4/9/26 &ndash; 4/22/26)</td></tr>
-        <tr><td>Sprint 26.09 (4/23/26 &ndash; 5/6/26)</td></tr>
-        <tr><td>Sprint 26.10 (5/7/26 &ndash; 5/20/26)</td></tr>
-        <tr><td>Sprint 26.11 (5/21/26 &ndash; 6/3/26)</td></tr>
-        <tr><td>Sprint 26.12 (6/4/26 &ndash; 6/17/26)</td></tr>
-        <tr><td>Sprint 26.13 (6/18/26 &ndash; 7/1/26)</td></tr>
+        <tr data-start="2026-03-26" data-end="2026-04-07"><td>Sprint 26.07 (3/26/26 &ndash; 4/7/26)</td></tr>
+        <tr data-start="2026-04-08" data-end="2026-04-21"><td>Sprint 26.08 (4/8/26 &ndash; 4/21/26)</td></tr>
+        <tr data-start="2026-04-22" data-end="2026-05-05"><td>Sprint 26.09 (4/22/26 &ndash; 5/5/26)</td></tr>
+        <tr data-start="2026-05-06" data-end="2026-05-19"><td>Sprint 26.10 (5/6/26 &ndash; 5/19/26)</td></tr>
+        <tr data-start="2026-05-20" data-end="2026-06-02"><td>Sprint 26.11 (5/20/26 &ndash; 6/2/26)</td></tr>
+        <tr data-start="2026-06-03" data-end="2026-06-16"><td>Sprint 26.12 (6/3/26 &ndash; 6/16/26)</td></tr>
+        <tr data-start="2026-06-17" data-end="2026-06-30"><td>Sprint 26.13 (6/17/26 &ndash; 6/30/26)</td></tr>
       </table>
     </div>
     <div class="q-block visible" id="block-q3">
       <div class="q-title">2026 &ndash; Q3</div>
-      <div class="q-range">7/2/26 &ndash; 9/23/26</div>
+      <div class="q-range">7/1/26 &ndash; 9/22/26</div>
       <table>
-        <tr><td>Sprint 26.14 (7/2/26 &ndash; 7/15/26)</td></tr>
-        <tr><td>Sprint 26.15 (7/16/26 &ndash; 7/29/26)</td></tr>
-        <tr><td>Sprint 26.16 (7/30/26 &ndash; 8/12/26)</td></tr>
-        <tr><td>Sprint 26.17 (8/13/26 &ndash; 8/26/26)</td></tr>
-        <tr><td>Sprint 26.18 (8/27/26 &ndash; 9/9/26)</td></tr>
-        <tr><td>Sprint 26.19 (9/10/26 &ndash; 9/23/26)</td></tr>
+        <tr data-start="2026-07-01" data-end="2026-07-14"><td>Sprint 26.14 (7/1/26 &ndash; 7/14/26)</td></tr>
+        <tr data-start="2026-07-15" data-end="2026-07-28"><td>Sprint 26.15 (7/15/26 &ndash; 7/28/26)</td></tr>
+        <tr data-start="2026-07-29" data-end="2026-08-11"><td>Sprint 26.16 (7/29/26 &ndash; 8/11/26)</td></tr>
+        <tr data-start="2026-08-12" data-end="2026-08-25"><td>Sprint 26.17 (8/12/26 &ndash; 8/25/26)</td></tr>
+        <tr data-start="2026-08-26" data-end="2026-09-08"><td>Sprint 26.18 (8/26/26 &ndash; 9/8/26)</td></tr>
+        <tr data-start="2026-09-09" data-end="2026-09-22"><td>Sprint 26.19 (9/9/26 &ndash; 9/22/26)</td></tr>
       </table>
     </div>
   </div>
 
-  <!-- All view: Q4 centered -->
   <div class="q4-layout visible" id="q4-center">
     <div class="q4col">
       <div class="q-title">2026 &ndash; Q4</div>
-      <div class="q-range">9/24/26 &ndash; 12/31/26</div>
+      <div class="q-range">9/23/26 &ndash; 12/29/26</div>
       <table>
-        <tr><td>Sprint 26.20 (9/24/26 &ndash; 10/7/26)</td></tr>
-        <tr><td>Sprint 26.21 (10/8/26 &ndash; 10/21/26)</td></tr>
-        <tr><td>Sprint 26.22 (10/22/26 &ndash; 11/4/26)</td></tr>
-        <tr><td>Sprint 26.23 (11/5/26 &ndash; 11/18/26)</td></tr>
-        <tr><td>Sprint 26.24 (11/19/26 &ndash; 12/2/26)</td></tr>
-        <tr><td>Sprint 26.25 (12/3/26 &ndash; 12/16/26)</td></tr>
-        <tr><td>Sprint 26.26 (12/17/26 &ndash; 12/31/26)</td></tr>
+        <tr data-start="2026-09-23" data-end="2026-10-06"><td>Sprint 26.20 (9/23/26 &ndash; 10/6/26)</td></tr>
+        <tr data-start="2026-10-07" data-end="2026-10-20"><td>Sprint 26.21 (10/7/26 &ndash; 10/20/26)</td></tr>
+        <tr data-start="2026-10-21" data-end="2026-11-03"><td>Sprint 26.22 (10/21/26 &ndash; 11/3/26)</td></tr>
+        <tr data-start="2026-11-04" data-end="2026-11-17"><td>Sprint 26.23 (11/4/26 &ndash; 11/17/26)</td></tr>
+        <tr data-start="2026-11-18" data-end="2026-12-01"><td>Sprint 26.24 (11/18/26 &ndash; 12/1/26)</td></tr>
+        <tr data-start="2026-12-02" data-end="2026-12-15"><td>Sprint 26.25 (12/2/26 &ndash; 12/15/26)</td></tr>
+        <tr data-start="2026-12-16" data-end="2026-12-29"><td>Sprint 26.26 (12/16/26 &ndash; 12/29/26)</td></tr>
       </table>
     </div>
   </div>
 
-  <!-- Single quarter view -->
   <div class="single-layout" id="single-view">
     <div class="q-block" id="single-q1">
       <div class="q-title">2026 &ndash; Q1</div>
       <div class="q-range">12/31/25 &ndash; 3/26/26</div>
       <table>
-        <tr><td>Sprint 26.01 (12/31/25 &ndash; 1/13/26)</td></tr>
-        <tr><td>Sprint 26.02 (1/14/26 &ndash; 1/27/26)</td></tr>
-        <tr><td>Sprint 26.03 (1/28/26 &ndash; 2/10/26)</td></tr>
-        <tr><td>Sprint 26.04 (2/11/26 &ndash; 2/24/26)</td></tr>
-        <tr><td>Sprint 26.05 (2/25/26 &ndash; 3/10/26)</td></tr>
-        <tr><td>Sprint 26.06 (3/11/26 &ndash; 3/25/26)</td></tr>
+        <tr data-start="2025-12-31" data-end="2026-01-13"><td>Sprint 26.01 (12/31/25 &ndash; 1/13/26)</td></tr>
+        <tr data-start="2026-01-14" data-end="2026-01-27"><td>Sprint 26.02 (1/14/26 &ndash; 1/27/26)</td></tr>
+        <tr data-start="2026-01-28" data-end="2026-02-10"><td>Sprint 26.03 (1/28/26 &ndash; 2/10/26)</td></tr>
+        <tr data-start="2026-02-11" data-end="2026-02-24"><td>Sprint 26.04 (2/11/26 &ndash; 2/24/26)</td></tr>
+        <tr data-start="2026-02-25" data-end="2026-03-10"><td>Sprint 26.05 (2/25/26 &ndash; 3/10/26)</td></tr>
+        <tr data-start="2026-03-11" data-end="2026-03-24"><td>Sprint 26.06 (3/11/26 &ndash; 3/24/26)</td></tr>
       </table>
     </div>
     <div class="q-block" id="single-q2">
       <div class="q-title">2026 &ndash; Q2</div>
-      <div class="q-range">3/26/26 &ndash; 7/1/26</div>
+      <div class="q-range">3/26/26 &ndash; 6/30/26</div>
       <table>
-        <tr class="cur"><td>Sprint 26.07 (3/26/26 &ndash; 4/8/26)</td></tr>
-        <tr><td>Sprint 26.08 (4/9/26 &ndash; 4/22/26)</td></tr>
-        <tr><td>Sprint 26.09 (4/23/26 &ndash; 5/6/26)</td></tr>
-        <tr><td>Sprint 26.10 (5/7/26 &ndash; 5/20/26)</td></tr>
-        <tr><td>Sprint 26.11 (5/21/26 &ndash; 6/3/26)</td></tr>
-        <tr><td>Sprint 26.12 (6/4/26 &ndash; 6/17/26)</td></tr>
-        <tr><td>Sprint 26.13 (6/18/26 &ndash; 7/1/26)</td></tr>
+        <tr data-start="2026-03-26" data-end="2026-04-07"><td>Sprint 26.07 (3/26/26 &ndash; 4/7/26)</td></tr>
+        <tr data-start="2026-04-08" data-end="2026-04-21"><td>Sprint 26.08 (4/8/26 &ndash; 4/21/26)</td></tr>
+        <tr data-start="2026-04-22" data-end="2026-05-05"><td>Sprint 26.09 (4/22/26 &ndash; 5/5/26)</td></tr>
+        <tr data-start="2026-05-06" data-end="2026-05-19"><td>Sprint 26.10 (5/6/26 &ndash; 5/19/26)</td></tr>
+        <tr data-start="2026-05-20" data-end="2026-06-02"><td>Sprint 26.11 (5/20/26 &ndash; 6/2/26)</td></tr>
+        <tr data-start="2026-06-03" data-end="2026-06-16"><td>Sprint 26.12 (6/3/26 &ndash; 6/16/26)</td></tr>
+        <tr data-start="2026-06-17" data-end="2026-06-30"><td>Sprint 26.13 (6/17/26 &ndash; 6/30/26)</td></tr>
       </table>
     </div>
     <div class="q-block" id="single-q3">
       <div class="q-title">2026 &ndash; Q3</div>
-      <div class="q-range">7/2/26 &ndash; 9/23/26</div>
+      <div class="q-range">7/1/26 &ndash; 9/22/26</div>
       <table>
-        <tr><td>Sprint 26.14 (7/2/26 &ndash; 7/15/26)</td></tr>
-        <tr><td>Sprint 26.15 (7/16/26 &ndash; 7/29/26)</td></tr>
-        <tr><td>Sprint 26.16 (7/30/26 &ndash; 8/12/26)</td></tr>
-        <tr><td>Sprint 26.17 (8/13/26 &ndash; 8/26/26)</td></tr>
-        <tr><td>Sprint 26.18 (8/27/26 &ndash; 9/9/26)</td></tr>
-        <tr><td>Sprint 26.19 (9/10/26 &ndash; 9/23/26)</td></tr>
+        <tr data-start="2026-07-01" data-end="2026-07-14"><td>Sprint 26.14 (7/1/26 &ndash; 7/14/26)</td></tr>
+        <tr data-start="2026-07-15" data-end="2026-07-28"><td>Sprint 26.15 (7/15/26 &ndash; 7/28/26)</td></tr>
+        <tr data-start="2026-07-29" data-end="2026-08-11"><td>Sprint 26.16 (7/29/26 &ndash; 8/11/26)</td></tr>
+        <tr data-start="2026-08-12" data-end="2026-08-25"><td>Sprint 26.17 (8/12/26 &ndash; 8/25/26)</td></tr>
+        <tr data-start="2026-08-26" data-end="2026-09-08"><td>Sprint 26.18 (8/26/26 &ndash; 9/8/26)</td></tr>
+        <tr data-start="2026-09-09" data-end="2026-09-22"><td>Sprint 26.19 (9/9/26 &ndash; 9/22/26)</td></tr>
       </table>
     </div>
     <div class="q-block" id="single-q4">
       <div class="q-title">2026 &ndash; Q4</div>
-      <div class="q-range">9/24/26 &ndash; 12/31/26</div>
+      <div class="q-range">9/23/26 &ndash; 12/29/26</div>
       <table>
-        <tr><td>Sprint 26.20 (9/24/26 &ndash; 10/7/26)</td></tr>
-        <tr><td>Sprint 26.21 (10/8/26 &ndash; 10/21/26)</td></tr>
-        <tr><td>Sprint 26.22 (10/22/26 &ndash; 11/4/26)</td></tr>
-        <tr><td>Sprint 26.23 (11/5/26 &ndash; 11/18/26)</td></tr>
-        <tr><td>Sprint 26.24 (11/19/26 &ndash; 12/2/26)</td></tr>
-        <tr><td>Sprint 26.25 (12/3/26 &ndash; 12/16/26)</td></tr>
-        <tr><td>Sprint 26.26 (12/17/26 &ndash; 12/31/26)</td></tr>
+        <tr data-start="2026-09-23" data-end="2026-10-06"><td>Sprint 26.20 (9/23/26 &ndash; 10/6/26)</td></tr>
+        <tr data-start="2026-10-07" data-end="2026-10-20"><td>Sprint 26.21 (10/7/26 &ndash; 10/20/26)</td></tr>
+        <tr data-start="2026-10-21" data-end="2026-11-03"><td>Sprint 26.22 (10/21/26 &ndash; 11/3/26)</td></tr>
+        <tr data-start="2026-11-04" data-end="2026-11-17"><td>Sprint 26.23 (11/4/26 &ndash; 11/17/26)</td></tr>
+        <tr data-start="2026-11-18" data-end="2026-12-01"><td>Sprint 26.24 (11/18/26 &ndash; 12/1/26)</td></tr>
+        <tr data-start="2026-12-02" data-end="2026-12-15"><td>Sprint 26.25 (12/2/26 &ndash; 12/15/26)</td></tr>
+        <tr data-start="2026-12-16" data-end="2026-12-29"><td>Sprint 26.26 (12/16/26 &ndash; 12/29/26)</td></tr>
       </table>
     </div>
   </div>
 
-  <div class="note"><span class="dot"></span>Highlighted = current sprint</div>
+  <div class="note"><span class="dot"></span>Highlighted = current sprint (auto-updates daily)</div>
 </div>
 
 <script>
+  function highlightCurrentSprint() {
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    document.querySelectorAll('tr[data-start]').forEach(function(row) {
+      var start = new Date(row.getAttribute('data-start'));
+      var end = new Date(row.getAttribute('data-end'));
+      end.setHours(23,59,59);
+      if (today >= start && today <= end) {
+        row.classList.add('cur');
+      } else {
+        row.classList.remove('cur');
+      }
+    });
+  }
+
   function scaleToFit() {
     var wrapper = document.getElementById('wrapper');
     var available = window.innerWidth || document.documentElement.clientWidth;
@@ -187,14 +186,12 @@ tr:hover td { background: #e8f2ff !important; color: #0c447c; }
     }
   }
 
-  function filter(q) {
+  function filter(q, btn) {
     document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
-    event.target.classList.add('active');
-
+    btn.classList.add('active');
     var topGrid = document.getElementById('top-grid');
     var q4Center = document.getElementById('q4-center');
     var singleView = document.getElementById('single-view');
-
     if (q === 'all') {
       topGrid.style.display = 'grid';
       q4Center.classList.add('visible');
@@ -214,7 +211,10 @@ tr:hover td { background: #e8f2ff !important; color: #0c447c; }
     setTimeout(scaleToFit, 50);
   }
 
-  window.addEventListener('load', scaleToFit);
+  window.addEventListener('load', function() {
+    highlightCurrentSprint();
+    scaleToFit();
+  });
   window.addEventListener('resize', scaleToFit);
 </script>
 </body>
